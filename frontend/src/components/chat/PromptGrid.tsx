@@ -1,8 +1,7 @@
-﻿'use client';
+"use client";
 
-import { CalendarDays, Heart, Flower2, Sun, Sparkles, Moon, ArrowUpRight, type LucideIcon } from 'lucide-react';
-import { prompts } from '@/data/prompts';
-import type { PromptIcon, PromptId } from '@/types/chat';
+import { CalendarDays, Heart, Flower2, Sun, Sparkles, Moon, ArrowUpRight, type LucideIcon } from "lucide-react";
+import type { Prompt, PromptIcon, PromptId } from "@/types/chat";
 
 const icons: Record<PromptIcon, LucideIcon> = {
   calendar: CalendarDays,
@@ -14,9 +13,11 @@ const icons: Record<PromptIcon, LucideIcon> = {
 };
 
 export function PromptGrid({
+  prompts,
   onSelect,
   disabled = false,
 }: {
+  prompts: Prompt[];
   onSelect: (id: PromptId) => void;
   disabled?: boolean;
 }) {
@@ -31,6 +32,7 @@ export function PromptGrid({
             onClick={() => onSelect(prompt.id)}
             disabled={disabled}
             aria-label={`${prompt.topic}: ${prompt.question}`}
+            type="button"
           >
             <span className="prompt-icon"><Icon size={19} strokeWidth={1.7} /></span>
             <span className="prompt-topic">{prompt.topic}</span>

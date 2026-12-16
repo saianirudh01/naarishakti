@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -78,6 +78,9 @@ a { color: inherit; }
 h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -1.1px; }
 .welcome h1 { font-size: 48px; line-height: 1.12; margin: 18px 0 12px; }
 .welcome-subtitle { color: var(--ink-muted); font-size: 16px; line-height: 1.7; margin: 0; max-width: 550px; }
+.catalog-status { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-muted); font-size: 13px; margin: 40px 0 13px; min-height: 34px; }
+.catalog-error { border: 1px solid var(--border-error); background: var(--surface-error); border-radius: var(--radius-sm); padding: 14px; margin-top: 40px; }
+.catalog-error p { color: var(--ink-error); margin: 0 0 10px; font-size: 13px; }
 .validation-message { color: var(--accent-wine-dark); font-size: 13px; margin: var(--space-3) 0 0; }
 .section-label { display: flex; justify-content: space-between; align-items: center; color: var(--ink-label); font-size: 10px; font-weight: 700; letter-spacing: .14em; margin: 40px 0 13px; }
 .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }

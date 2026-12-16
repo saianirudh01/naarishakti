@@ -68,7 +68,8 @@ def create_app(
         allow_origins=resolved_settings.allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "traceparent"],
+        expose_headers=["traceparent", "x-request-id"],
     )
 
     app.add_middleware(

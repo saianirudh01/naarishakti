@@ -1,60 +1,48 @@
-﻿# NaariSakhi
+# NaariSakhi
 
-NaariSakhi is a responsive women's health education chat interface. The current release is Phase 1: six predefined questions, local mock answers, loading and error handling, and labelled placeholder citations. It is a frontend prototype; it does not provide verified medical advice.
+NaariSakhi is a women's health education chat with a Next.js frontend and FastAPI backend. The frontend loads its six predefined questions from the backend and submits only the selected `promptId`. Answers come only from approved source material; when no relevant source is available, the backend returns a fixed insufficient-evidence response.
 
 ## Stack
 
-- Next.js 16.5.1 App Router, React 19.3.1, and TypeScript 5.9.3
-- Tailwind CSS 3.4.19 with custom global CSS tokens
-- Lucide React 0.468.0
-- Node.js 20.9 or later and npm
-
-The repository was last checked with Node.js 24.11.0 and npm 11.6.1. Exact frontend package versions are resolved in `frontend/package-lock.json`.
+- Frontend: Next.js 16.5.1 App Router, React 19, TypeScript 5.9, npm
+- Backend: Python 3.14 environment, FastAPI, Pydantic, BM25S, Uvicorn
+- Frontend dependency versions are resolved by `frontend/package-lock.json`; backend runtime dependencies are pinned in `backend/requirements.txt`.
 
 ## Run locally
 
+Use two PowerShell terminals.
+
+Backend terminal:
+
+```powershell
+cd backend
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+uvicorn app.main:app --reload
+```
+
+Frontend terminal:
+
 ```powershell
 cd frontend
+Copy-Item .env.example .env.local
 npm ci
 npm run dev
 ```
 
-Use the URL printed by Next.js. No Python runtime is needed to run the frontend.
+The frontend API origin is `NEXT_PUBLIC_NAARISAKHI_API_URL` in `frontend/.env.local`. It is a public URL, not a credential, and Next.js embeds `NEXT_PUBLIC_` values during build, so set the production value before `npm run build`. The backend allows `http://localhost:3000` by default. Restart the Next.js dev server after changing the environment file.
 
-## Configuration
+## API and runtime behavior
 
-The Phase 1 frontend has no required runtime environment variables. `.env.example` records this intentionally; do not add public-prefixed variables unless a value is safe to expose in the browser. Keep local `.env` files out of version control.
+- `GET /api/prompts` supplies canonical prompt IDs, topics, and question text to the frontend.
+- `POST /api/chat` accepts only `{ "promptId": "..." }`; it rejects free-form text and unknown IDs.
+- `/docs`, `/redoc`, and `/openapi.json` describe the API. Health and latency endpoints are documented in [backend/README.md](backend/README.md).
+- Browser console entries prefixed with `[NaariSakhi API]` report request start/success/failure, HTTP status, duration, backend trace context, and error code. Request and answer bodies are omitted from logs.
 
-## Commands
+This checkout contains no team-approved health source documents. The backend therefore returns insufficient evidence for all six prompts, and `/health/ready` reports not ready. Do not treat the old mock responses or placeholder citations as medical information; they have been removed from the active frontend flow.
 
-Run from `frontend/`:
+## Developer checks
 
-```powershell
-npm run lint
-npm run typecheck
-npm run build
-```
-
-There is no automated test script configured yet.
-
-## Project map
-
-- `frontend/src/app/` - App Router page, root layout, and global styles.
-- `frontend/src/components/chat/` - Welcome, prompt, message, and citation UI.
-- `frontend/src/components/layout/` - Shared header and footer.
-- `frontend/src/data/` - The six allowed prompts and local response fixtures.
-- `frontend/src/hooks/useChat.ts` - Conversation state, validation, loading, error, and retry behavior.
-- `frontend/src/lib/chat-service.ts` - Delayed mock response service with success, insufficient-evidence, and failure scenarios.
-- `frontend/src/constants/` - Shared chat messages and mock timing.
-- `frontend/src/types/` - Prompt, citation, response, and message types.
-- `backend/` - Reserved for a later FastAPI phase; it currently has no implementation or Python requirements.
-
-## Chat behavior and boundaries
-
-Clicking a prompt adds its exact question, announces a loading state, and appends the matching local response. Conversation history stays visible when another prompt is selected. Retry reuses the existing assistant message. Only the six prompt cards can submit questions.
-
-All response text and the `example.com` source link are clearly marked as unverified Phase 1 placeholders. No AI provider, API, RAG, database, or authentication is connected. The mock service accepts explicit scenarios so failure and insufficient-evidence states can be exercised without exposing a free-text input.
-
-## Audit notes
-
-The visual layout currently uses semantic global CSS tokens rather than Tailwind utility classes, so the production build emits Tailwind's informational no-utility-classes warning. The active flat ESLint config applies TypeScript and JSX accessibility rules; the installed Next-specific preset failed to initialize with an invalid Unicode regular expression during this audit, so Next-specific lint rules remain a follow-up.
+From `frontend/` run `npm run typecheck`, `npm run lint`, and `npm run build`. From `backend/` run `python -m pytest`. See [backend/ARCHITECTURE.md](backend/ARCHITECTURE.md) for architecture boundaries and [backend/EVALUATION.md](backend/EVALUATION.md) for current backend verification and limitations.

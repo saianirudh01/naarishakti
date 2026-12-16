@@ -1,8 +1,7 @@
-﻿import { LoaderCircle, Sparkles, RotateCcw } from 'lucide-react';
-import { CHAT_FEEDBACK } from '@/constants/chat';
-import { prompts } from '@/data/prompts';
-import type { Message, PromptId } from '@/types/chat';
-import { CitationList } from './CitationList';
+import { LoaderCircle, Sparkles, RotateCcw } from "lucide-react";
+import { CHAT_FEEDBACK } from "@/constants/chat";
+import type { Message, PromptId } from "@/types/chat";
+import { CitationList } from "./CitationList";
 
 export function MessageBubble({
   message,
@@ -11,16 +10,15 @@ export function MessageBubble({
   message: Message;
   onRetry: (assistantId: string, promptId?: PromptId) => void;
 }) {
-  if (message.role === 'user') {
-    const prompt = prompts.find((item) => item.id === message.promptId);
+  if (message.role === "user") {
     return (
       <div className="message-row user-row">
-        <div className="user-bubble">{prompt?.question}</div>
+        <div className="user-bubble">{message.question}</div>
       </div>
     );
   }
 
-  if (message.status === 'loading') {
+  if (message.status === "loading") {
     return (
       <div className="message-row assistant-row" aria-busy="true">
         <div className="assistant-avatar"><Sparkles size={17} /></div>
@@ -35,7 +33,7 @@ export function MessageBubble({
     );
   }
 
-  if (message.status === 'error') {
+  if (message.status === "error") {
     return (
       <div className="message-row assistant-row">
         <div className="assistant-avatar"><Sparkles size={17} /></div>

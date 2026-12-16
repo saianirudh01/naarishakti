@@ -1,14 +1,21 @@
-﻿import { MessageCircleHeart } from 'lucide-react';
-import { prompts } from '@/data/prompts';
-import type { PromptId } from '@/types/chat';
-import { PromptGrid } from './PromptGrid';
+import { MessageCircleHeart } from "lucide-react";
+import type { Prompt, PromptId } from "@/types/chat";
+import { PromptPicker } from "./PromptPicker";
 
 export function WelcomeScreen({
   onSelect,
+  prompts,
+  catalogStatus,
+  catalogError,
+  onRetryCatalog,
   disabled,
   feedback,
 }: {
   onSelect: (id: PromptId) => void;
+  prompts: Prompt[];
+  catalogStatus: "loading" | "ready" | "error";
+  catalogError: string | null;
+  onRetryCatalog: () => void;
   disabled: boolean;
   feedback: string | null;
 }) {
@@ -20,11 +27,14 @@ export function WelcomeScreen({
         I'm here to help you explore women's health and wellness. Choose a question to get started.
       </p>
       {feedback && <p className="validation-message" role="alert">{feedback}</p>}
-      <div className="section-label">
-        <span>EXPLORE A TOPIC</span>
-        <span>{String(prompts.length).padStart(2, '0')} QUESTIONS</span>
-      </div>
-      <PromptGrid onSelect={onSelect} disabled={disabled} />
+      <PromptPicker
+        prompts={prompts}
+        status={catalogStatus}
+        error={catalogError}
+        onSelect={onSelect}
+        onRetry={onRetryCatalog}
+        disabled={disabled}
+      />
     </section>
   );
 }

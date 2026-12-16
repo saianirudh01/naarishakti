@@ -1,12 +1,6 @@
-﻿export type PromptId =
-  | 'cycle_tracking'
-  | 'reproductive_health_visit'
-  | 'first_prenatal_visit'
-  | 'perimenopause_changes'
-  | 'pcos_overview'
-  | 'cycle_wellness';
+export type PromptId = string;
 
-export type PromptIcon = 'calendar' | 'heart' | 'flower' | 'sun' | 'sparkles' | 'moon';
+export type PromptIcon = "calendar" | "heart" | "flower" | "sun" | "sparkles" | "moon";
 
 export type Prompt = {
   id: PromptId;
@@ -17,29 +11,29 @@ export type Prompt = {
 
 export type Citation = { title: string; url: string };
 
-export type MockResponse = {
+export type ChatResponse = {
+  status: "answered" | "insufficient_evidence";
   paragraphs: string[];
   bullets?: string[];
   citations: Citation[];
-  kind?: 'insufficient';
+  kind?: "insufficient";
 };
 
-export type MessageStatus = 'loading' | 'complete' | 'error';
+export type MessageStatus = "loading" | "complete" | "error";
 
 export type UserMessage = {
   id: string;
-  role: 'user';
+  role: "user";
   promptId: PromptId;
+  question: string;
 };
 
 export type AssistantMessage = {
   id: string;
-  role: 'assistant';
+  role: "assistant";
   promptId: PromptId;
   status: MessageStatus;
-  content?: MockResponse;
+  content?: ChatResponse;
 };
 
 export type Message = UserMessage | AssistantMessage;
-
-

@@ -1,19 +1,37 @@
-﻿'use client';
+"use client";
 
-import { useChat } from '@/hooks/useChat';
-import { WelcomeScreen } from './WelcomeScreen';
-import { MessageList } from './MessageList';
-import { PromptGrid } from './PromptGrid';
-import type { PromptId } from '@/types/chat';
+import { useChat } from "@/hooks/useChat";
+import { WelcomeScreen } from "./WelcomeScreen";
+import { MessageList } from "./MessageList";
+import { PromptPicker } from "./PromptPicker";
+import type { PromptId } from "@/types/chat";
 
 export function ChatContainer() {
-  const { messages, pending, feedback, ask, retry } = useChat();
+  const {
+    messages,
+    prompts,
+    catalogStatus,
+    catalogError,
+    retryCatalog,
+    pending,
+    feedback,
+    ask,
+    retry,
+  } = useChat();
   const handleSelect = (id: PromptId) => ask(id);
 
   return (
     <main className="main-shell">
       {messages.length === 0 ? (
-        <WelcomeScreen onSelect={handleSelect} disabled={pending} feedback={feedback} />
+        <WelcomeScreen
+          onSelect={handleSelect}
+          prompts={prompts}
+          catalogStatus={catalogStatus}
+          catalogError={catalogError}
+          onRetryCatalog={retryCatalog}
+          disabled={pending}
+          feedback={feedback}
+        />
       ) : (
         <section className="conversation">
           <div className="conversation-heading">
@@ -30,7 +48,15 @@ export function ChatContainer() {
               <span>KEEP EXPLORING</span>
               <span>CHOOSE ANOTHER QUESTION</span>
             </div>
-            <PromptGrid onSelect={handleSelect} disabled={pending} />
+            <PromptPicker
+              prompts={prompts}
+              status={catalogStatus}
+              error={catalogError}
+              onSelect={handleSelect}
+              onRetry={retryCatalog}
+              disabled={pending}
+              showSectionLabel={false}
+            />
           </div>
         </section>
       )}
