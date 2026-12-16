@@ -1,0 +1,28 @@
+﻿# Environment configuration (keep the example template)
+.env
+.env.*
+!.env.example
+
+# JavaScript and Next.js output
+node_modules/
+.next/
+out/
+dist/
+build/
+.npm-cache/
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# TypeScript generated build metadata
+*.tsbuildinfo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
