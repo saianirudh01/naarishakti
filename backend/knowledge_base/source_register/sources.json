@@ -1,0 +1,107 @@
+[
+  {
+    "source_id": "SRC001", "title": "Menstrual health", "publisher": "World Health Organization",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/menstrual-health",
+    "topics": ["cycle_wellness"], "region": "global", "content_type": "fact_sheet",
+    "publication_date": "2026-06-18", "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "General public and health-sector stakeholders; educational overview, not individualized clinical guidance.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "The visible WHO page defines menstrual health, describes common experiences and care-seeking context, and includes a global perspective. It does not give a step-by-step method for tracking dates, so cycle_tracking is not assigned. Project approval is still pending."
+  },
+  {
+    "source_id": "SRC002", "title": "Reproductive Health",
+    "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+    "url": "https://womenshealth.gov/patient-materials/health-topic/reproductive-health",
+    "topics": [], "region": "us", "content_type": "patient_materials_index",
+    "publication_date": null, "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true, "intended_audience": "Public-facing index for patient fact sheets.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "The page lists linked menstrual-cycle, menopause, and PCOS fact sheets but is an index, not substantive content for those topics. Publisher representations continue to show conflicting update dates, so last_updated remains null. Review and register each linked handout separately."
+  },
+  {
+    "source_id": "SRC003", "title": "Polycystic ovary syndrome", "publisher": "World Health Organization",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome/",
+    "topics": ["pcos_overview"], "region": "global", "content_type": "fact_sheet",
+    "publication_date": "2026-01-22", "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "General public and health-sector stakeholders; includes diagnosis and treatment sections.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "WHO fact sheet covers PCOS symptoms, diagnosis, associated health risks, and management at a global level. Clinical sections need careful patient-safe framing. Project approval is still pending."
+  },
+  {
+    "source_id": "SRC004", "title": "Polycystic Ovary Syndrome",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/polycysticovarysyndrome.html",
+    "topics": ["pcos_overview"], "region": "us", "content_type": "patient_health_topic",
+    "publication_date": null, "last_updated": "2026-09-22", "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "Patients and the general public; linked NIH and government health information.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "MedlinePlus presents plain-language information on PCOS, symptoms, tests, and treatment. Treatment and medicine information must remain general and defer individual decisions to clinicians. Project approval is still pending."
+  },
+  {
+    "source_id": "SRC005", "title": "Menopause", "publisher": "World Health Organization",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/menopause/",
+    "topics": ["perimenopause_changes"], "region": "global", "content_type": "fact_sheet",
+    "publication_date": "2024-10-16", "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "General public and health-sector stakeholders; includes health-service and management context.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "WHO fact sheet directly covers the menopausal transition, perimenopause, symptoms, and care context. It is globally relevant but does not provide India-specific service guidance. Project approval is still pending."
+  },
+  {
+    "source_id": "SRC006", "title": "Fact sheets",
+    "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+    "url": "https://womenshealth.gov/patient-materials/resource/fact-sheets",
+    "topics": [], "region": "us", "content_type": "patient_materials_index",
+    "publication_date": null, "last_updated": "2025-11-05", "date_accessed": "2026-12-21",
+    "complete_content_accessible": true, "intended_audience": "Public-facing index for patient materials.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "The index links separate reproductive-health handouts, including menstrual-cycle, menopause, and PCOS fact sheets. Publisher representations show conflicting update dates, so last_updated remains null. The index itself is not a replacement for reviewing those materials. Project approval is still pending."
+  },
+  {
+    "source_id": "SRC007", "title": "Surakshit Matritva Aashwasan (SUMAN): Standard Operational Guidelines",
+    "publisher": "Ministry of Health & Family Welfare, Government of India (National Health Mission)",
+    "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCHA/MH/Guidelines/SUMAN%20Guideline%202020%20Web%20Version.pdf",
+    "topics": [], "region": "india", "content_type": "government_operational_guideline_pdf",
+    "publication_date": null, "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": null,
+    "intended_audience": "States, districts, programme stakeholders, and service providers; not written as a patient visit guide.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "The official NHM guidelines listing confirms a SUMAN operational-guidelines PDF and identifies the Ministry of Health & Family Welfare, Government of India. The direct PDF viewer could not establish complete content accessibility; the full document was not reviewed in this pass. No patient-facing topic is assigned."
+  },
+  {
+    "source_id": "SRC008",
+    "title": "A Strategic Approach to Reproductive, Maternal, Newborn, Child and Adolescent Health (RMNCH+A) in India",
+    "publisher": "Ministry of Health & Family Welfare, Government of India (National Health Mission host)",
+    "url": "https://nhm.gov.in/images/pdf/RMNCH%2BA/RMNCH%2BA_Strategy.pdf",
+    "topics": [], "region": "india", "content_type": "government_strategy_pdf",
+    "publication_date": "2013-01", "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "Health-system planners, programme managers, and service providers; not written as a patient visit guide.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "Publisher cover identifies the Ministry and January 2013. The strategy discusses antenatal service delivery and early registration but is historical, system-facing, and not direct preparation advice for an individual's first prenatal visit. Keep unmapped for patient-facing retrieval pending editorial decision."
+  },
+  {
+    "source_id": "SRC009", "title": "Women's health", "publisher": "World Health Organization",
+    "url": "https://www.who.int/health-topics/women-s-health/",
+    "topics": [], "region": "global", "content_type": "health_topic_overview",
+    "publication_date": null, "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "General public and health-sector stakeholders; broad topic overview with links to resources.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "Broad WHO overview and navigation page, without a clearly bounded patient-education module for one of the six canonical topics. No topic assigned."
+  },
+  {
+    "source_id": "SRC010", "title": "Nationwide data on menstrual health related issues",
+    "publisher": "Ministry of Health and Family Welfare, Department of Health and Family Welfare, Government of India",
+    "url": "https://sansad.in/getFile/loksabhaquestions/annex/184/AU5522_UnNwjT.pdf?source=pqals",
+    "topics": [], "region": "india", "content_type": "parliamentary_question_and_answer_pdf",
+    "publication_date": "2025-04-04", "last_updated": null, "date_accessed": "2026-12-21",
+    "complete_content_accessible": true,
+    "intended_audience": "Parliamentary and public-information audience; not patient education.",
+    "review_date": null, "approval_status": "pending_review", "approved_by": null,
+    "notes": "The one-page Lok Sabha unstarred question/answer is dated 04.04.2025 and concerns nationwide menstrual-health-related data. It is policy information, not clinical or practical patient guidance; no canonical topic assigned."
+  }
+]
