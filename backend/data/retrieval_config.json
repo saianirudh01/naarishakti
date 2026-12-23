@@ -1,0 +1,13 @@
+{
+  "method": "bm25",
+  "max_passages": 3,
+  "min_relevance": 0.2,
+  "k1": 1.2,
+  "b": 0.75,
+  "synonyms": {
+    "appointment": "visit",
+    "prenatal": "pregnancy",
+    "diary": "track",
+    "journal": "track"
+  }
+}

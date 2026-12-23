@@ -1,0 +1,14 @@
+{
+  "groq:qwen/qwen3.8-27b": {
+    "input_per_million": 0.80,
+    "output_per_million": 4.00,
+    "source_url": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+    "date_checked": "2026-12-23"
+  },
+  "groq:openai/gpt-oss-120b": {
+    "input_per_million": 0.33,
+    "output_per_million": 0.71,
+    "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "date_checked": "2026-12-23"
+  }
+}

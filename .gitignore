@@ -1,28 +1,22 @@
-﻿# Environment configuration (keep the example template)
+# Secrets
 .env
 .env.*
 !.env.example
 
-# JavaScript and Next.js output
-node_modules/
-.next/
-out/
-dist/
-build/
-.npm-cache/
-
-# Python environments and generated files
+# Python
 .venv/
-venv/
 __pycache__/
-*.py[cod]
+*.pyc
+.pytest_cache/
 
-# TypeScript generated build metadata
-*.tsbuildinfo
+# Node
+node_modules/
+dist/
+*.local
 
-# Operating system files
+# Logs, editors, OS
+*.log
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
-desktop.ini
-ehthumbs.db
-
